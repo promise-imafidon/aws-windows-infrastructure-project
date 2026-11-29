@@ -1,19 +1,20 @@
-# AWS Windows Server & Active Directory Infrastructure Lab
+# Enterprise Cloud & Network Infrastructure Portfolio
 
-A multi-week cloud systems engineering portfolio built on **Amazon Web Services (AWS) EC2**, covering Windows Server provisioning, remote management orchestration, identity and access administration, security hardening, and domain networking.
+End-to-end systems and network engineering portfolio built on **Amazon Web Services (AWS) EC2** and **Cisco Packet Tracer**. Demonstrates production-aligned cloud server provisioning, browser-based fleet orchestration, Windows security hardening, peer-to-peer SMB access control, and IPv4 VLSM network segmentation.
 
 ---
 
-## Weekly Lab Roadmap & Documentation
+## Infrastructure Architecture Modules
 
-| Week | Module Title | Key Technologies | Documentation | Status |
+| Phase | Enterprise Solution | Core Technologies | Engineering SOP | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Week 01** | **Deploy Windows Server 2022 & Fleet Manager RDP** | AWS EC2, RDP (`TCP 3389`), Systems Manager Fleet Manager, ICMP | [Open Week 01 Docs](docs/01-windows-server-deployment.md) | Completed |
-| **Week 02** | **Local Security Policy, User-Specific GPOs & P2P File Sharing** | Local Security Policy (`secpol.msc`), User GPOs (`mmc.exe`), Workgroup SMB (`TCP 445`), ACLs | [Open Week 02 Docs](docs/02-users-security-domain-join.md) | Completed |
+| **Module 01** | **Cloud Windows Server Provisioning & Fleet Orchestration** | AWS EC2 (`t3.micro`), RDP (`TCP 3389`), Systems Manager Fleet Manager, ICMP | [View Architecture & SOP](docs/01-windows-server-deployment.md) | Completed |
+| **Module 02** | **Endpoint Security Hardening & Workgroup SMB Access Control** | Local Security Policy (`secpol.msc`), User GPOs (`mmc.exe`), SMB (`TCP 445`), ACLs | [View Architecture & SOP](docs/02-users-security-domain-join.md) | Completed |
+| **Module 03** | **Enterprise IPv4 Subnetting, VLSM Design & Layer 2 Isolation** | IPv4 CIDR, VLSM, Cisco `2960-24TT`, IOS CLI, OSI PDU Analysis | [View Architecture & SOP](docs/03-ipv4-subnetting-vlsm-segmentation.md) | Completed |
 
 ---
 
-## Environment Architecture
-* **Cloud Provider:** Amazon Web Services (AWS EC2, VPC Security Groups, IAM, Systems Manager)
-* **Server OS:** Microsoft Windows Server 2022 Base
-* **Repository Convention:** All technical SOPs are stored in `docs/` with matching verification screenshot directories in `images/`.
+## Reproducible Lab Artifacts & Standards
+* **Packet Tracer Topologies:** Live `.pkt` network simulations are stored in [`packet-tracer-files/`](packet-tracer-files/) for independent verification.
+* **Cloud & Network Stack:** AWS (EC2, VPC Security Groups, IAM, Systems Manager), Windows Server 2022, Cisco IOS Switching (`2960-24TT`).
+* **Documentation Standard:** Every module is structured as an engineering runbook featuring architecture specifications, standardized `750px` visual/CLI proof, and root-cause troubleshooting logs.
