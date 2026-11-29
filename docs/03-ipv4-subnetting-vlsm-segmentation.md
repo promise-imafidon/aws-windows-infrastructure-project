@@ -95,9 +95,9 @@ Filtered Simulation Mode events strictly to `ARP` and `ICMP` (isolating end-host
   **Root Cause:** The `/26` mask (`255.255.255.192`) splits the fourth octet at `.64`, placing `.25` (`192.168.4.0/26`) and `.68` (`192.168.4.64/26`) into separate broadcast domains without a Layer 3 default gateway.  
   **Resolution:** Reassigned `PC0` to an available host address inside Subnet 2 (`192.168.4.69/26`) to restore intra-subnet Layer 2 forwarding.
 
-* **Symptom:** Allocating `/30` router links at the start of `192.168.110.0/24` causes address overlap with larger departmental subnets.  
-  **Root Cause:** Large CIDR blocks (`Sales`, `80` hosts, `/25`) must align on strict multiples of `128` (`.0` or `.128`); placing small blocks at `.0` fragments the lower half of the network.  
-  **Resolution:** Sorted all seven VLSM requirements strictly from largest host count (`Sales`, `/25`) to smallest (`CEO`, `/30`).
+* **Symptom:** Allocating `/30` router links at the start of `172.16.40.0/24` causes address overlap with larger departmental subnets.  
+  **Root Cause:** Large CIDR blocks (`Operations`, `90` hosts, `/25`) must align on strict multiples of `128` (`.0` or `.128`); placing small `/30` blocks at `.0` fragments the lower half of the network.  
+  **Resolution:** Sorted all seven VLSM requirements strictly from largest host count (`Operations`, `/25`) to smallest (`Backup Router Link`, `/30`).
 
 ---
 
