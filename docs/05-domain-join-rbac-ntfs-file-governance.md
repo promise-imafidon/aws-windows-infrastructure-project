@@ -4,7 +4,7 @@
 
 ## Executive Summary & Business Problem Solved
 * **Business Problem:** Deploying an Active Directory Domain Controller delivers zero operational value until employee workstations are joined to the domain and file servers enforce strict **Least-Privilege** boundaries. Without structured **Role-Based Access Control (RBAC)** and explicit **NTFS Access Control Lists (ACLs)**, any authenticated user on a shared network drive can browse or modify confidential departmental records across Sales, Marketing, and Executive leadership.
-* **Enterprise Cloud Solution:** Bound a Windows workstation (`MyClient`) to the AWS-hosted **`lab.IT125.internal`** Active Directory domain, hardened AWS VPC Security Group rules using **Security-Group-to-Security-Group referencing** (`sg-...`), engineered an enterprise **AGDLP** (**A**ccounts → **G**lobal Groups → **D**omain **L**ocal Groups → **P**ermissions) hierarchy, and enforced departmental file isolation on **`C:\Share_Files`** (`\\172.31.64.44\Share_Files`) over SMB (`TCP 445`) by disabling NTFS permission inheritance.
+* **Enterprise Cloud Solution:** Bound a Windows workstation (`MyClient`) to the AWS-hosted **`lab.IT125.internal`** Active Directory domain, hardened AWS VPC Security Group rules using **Security-Group-to-Security-Group referencing** (`sg-...`), engineered an enterprise **AGDLP** (**A**ccounts → **G**lobal Groups → **D**omain **L**ocal Groups → **P**ermissions) hierarchy, and enforced departmental file isolation on **`C:\Share_Files`** (`\\172.31.19.117\Share_Files`) over SMB (`TCP 445`) by disabling NTFS permission inheritance.
 
 ---
 
@@ -12,9 +12,9 @@
 
 ```mermaid
 graph TD
-    subgraph AWS_VPC["AWS VPC Private Network (172.31.64.0/20)"]
-        DC["<b>Domain Controller & File Server: MyServer</b><br/>Host: EC2AMAZ-KCAOGDN (172.31.64.44)<br/>Domain: lab.IT125.internal"]
-        CL["<b>Domain-Joined Workstation: MyClient</b><br/>Preferred DNS: 172.31.64.44<br/>Mapped Drive: X: -> \\172.31.64.44\Share_Files<br/>Break-Glass Local Admin: ClientServer"]
+    subgraph AWS_VPC["AWS VPC Private Network (172.31.19.0/20)"]
+        DC["<b>Domain Controller & File Server: MyServer</b><br/>Host: EC2AMAZ-KCAOGDN (172.31.19.117)<br/>Domain: lab.IT125.internal"]
+        CL["<b>Domain-Joined Workstation: MyClient</b><br/>Preferred DNS: 172.31.19.117<br/>Mapped Drive: M: -> \\172.31.19.117\Share_Files<br/>Break-Glass Local Admin: ClientServer"]
         CL <==>|"SG-Scoped: DNS 53, Kerberos 88, LDAP 389, SMB 445, RPC 135"| DC
     end
 
@@ -41,7 +41,7 @@ graph TD
     end
 
     subgraph NTFS["NTFS File System Isolation (C:\Share_Files)"]
-        ROOT["<b>Root SMB Share: \\172.31.64.44\Share_Files</b><br/>Share ACL: Authenticated Users (Full Control)"]
+        ROOT["<b>Root SMB Share: \\172.31.19.117\Share_Files</b><br/>Share ACL: Authenticated Users (Full Control)"]
         F_SLS["<b>C:\Share_Files\Sales</b><br/>Inheritance: Disabled | Explicit: DL_Share_Sales_Full"]
         F_MKT["<b>C:\Share_Files\Marketing</b><br/>Inheritance: Disabled | Explicit: DL_Share_Marketing_Full"]
         ROOT --> F_SLS
@@ -71,7 +71,7 @@ graph TD
 
 ### 2. AGDLP Role-Based Access Control (RBAC) Matrix
 
-| Corporate User | Username | Organizational Unit | Global Group (`GG_*`) | Domain Local Group (`DL_*`) | `X:\Sales` Access | `X:\Marketing` Access |
+| Corporate User | Username | Organizational Unit | Global Group (`GG_*`) | Domain Local Group (`DL_*`) | `S:\Sales` Access | `M:\Marketing` Access |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **David Vance** | `dvance` | `Managers` | `GG_Manager` | `DL_Share_Sales_Full`, `DL_Share_Marketing_Full` | **Full Control** *(Transitive)* | **Full Control** *(Transitive)* |
 | **Sarah Jenkins** | `sjenkins` | `Sales Users` | `GG_Sales` | `DL_Share_Sales_Full` | **Full Control** | **Access Denied** |
@@ -83,7 +83,7 @@ graph TD
 ## Implementation & Verification Proof
 
 ### 1. AWS VPC Security Group Hardening & Domain Join (`lab.IT125.internal`)
-Configured inbound AWS VPC Security Group rules on `MyServer` scoped strictly to `MyClient`'s Security Group ID (`sg-...`), pointed `MyClient`'s Preferred DNS Server to `172.31.64.44`, and bound the workstation to `lab.IT125.internal`.
+Configured inbound AWS VPC Security Group rules on `MyServer` scoped strictly to `MyClient`'s Security Group ID (`sg-...`), pointed `MyClient`'s Preferred DNS Server to `172.31.19.117`, and bound the workstation to `lab.IT125.internal`.
 
 <div align="center">
   <img src="../images/05-domain-join-rbac-ntfs-file-governance/05-aws-ec2-vpc-security-group.png" alt="AWS EC2 Instances and Security Group Rules" width="750">
@@ -93,7 +93,7 @@ Configured inbound AWS VPC Security Group rules on `MyServer` scoped strictly to
 
 <div align="center">
   <img src="../images/05-domain-join-rbac-ntfs-file-governance/05-client-dns-and-domain-join.png" alt="Client DNS and Domain Join Confirmation" width="750">
-  <p><em>Figure 5.2: Client DNS redirection to the authoritative Domain Controller (<code>172.31.64.44</code>) and successful workstation bind to <code>lab.IT125.internal</code>.</em></p>
+  <p><em>Figure 5.2: Client DNS redirection to the authoritative Domain Controller (<code>172.31.19.117</code>) and successful workstation bind to <code>lab.IT125.internal</code>.</em></p>
 </div>
 <br><br>
 
@@ -122,7 +122,7 @@ Structured departmental Organizational Units (`Managers`, `Sales Users`, `Market
 <br><br>
 
 ### 4. End-User Least-Privilege Validation & PowerShell Compliance Audit
-Validated mapped network drive `X:` (`\\172.31.64.44\Share_Files`) across user personas—confirming `mchen` is restricted to `Marketing` (denied `Sales`) while `dvance` accesses both folders via transitive `GG_Manager` membership—and verified all OUs, AGDLP groups, and NTFS ACL protection flags programmatically using [`scripts/audit-rbac-ntfs-compliance.ps1`](../scripts/audit-rbac-ntfs-compliance.ps1).
+Validated mapped network drive `M:` (`\\172.31.19.117\Share_Files`) across user personas—confirming `mchen` is restricted to `Marketing` (denied `Sales`) while `dvance` accesses both folders via transitive `GG_Manager` membership—and verified all OUs, AGDLP groups, and NTFS ACL protection flags programmatically using [`scripts/audit-rbac-ntfs-compliance.ps1`](../scripts/audit-rbac-ntfs-compliance.ps1).
 
 <div align="center">
   <img src="../images/05-domain-join-rbac-ntfs-file-governance/05-ntfs-isolation-user-proof.png" alt="End User NTFS Isolation Proof" width="750">
