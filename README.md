@@ -12,6 +12,7 @@ End-to-end systems and network engineering portfolio built on **Amazon Web Servi
 | **Module 02** | **Endpoint Security Hardening & Workgroup SMB Access Control** | Local Security Policy (`secpol.msc`), User GPOs (`mmc.exe`), SMB (`TCP 445`), ACLs | [View Architecture & SOP](docs/02-users-security-domain-join.md) | Completed |
 | **Module 03** | **Enterprise IPv4 Subnetting, VLSM Design & Layer 2 Isolation** | IPv4 CIDR, VLSM, Cisco `2960-24TT`, IOS CLI, OSI PDU Analysis | [View Architecture & SOP](docs/03-ipv4-subnetting-vlsm-segmentation.md) | Completed |
 | **Module 04** | **Cloud-Hosted Active Directory & Group Policy Governance** | AWS EC2, AD DS (`lab.IT125.internal`), DNS SRV, ADUC, GPMC, `rsop.msc`, PowerShell | [View Architecture & SOP](docs/04-active-directory-domain-controller-gpo.md) | Completed |
+| **Module 05** | **Workstation Domain Join, AGDLP RBAC & NTFS File Governance** | AWS VPC SG Referencing, Domain Join, AGDLP Groups, NTFS ACLs, PowerShell | [View Architecture & SOP](docs/05-domain-join-rbac-ntfs-file-governance.md) | Completed |
 
 ---
 
